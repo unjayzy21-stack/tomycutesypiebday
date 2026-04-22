@@ -1,0 +1,171 @@
+<html>
+<head>
+<title>Happy Birthday</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #4da6ff;
+    overflow-x: hidden;
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: white;
+    top: -10px;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* PAGE SETUP */
+.page {
+    display: none;
+    padding: 40px;
+    text-align: center;
+    color: white;
+}
+
+.active {
+    display: block;
+}
+
+/* BUTTON TITLE */
+.title-btn {
+    font-size: 2rem;
+    background: white;
+    color: #4da6ff;
+    padding: 15px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 50px;
+    transition: 0.3s;
+}
+
+.title-btn:hover {
+    transform: scale(1.1);
+}
+
+/* GIFS */
+.gif-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.gif-row img {
+    width: 180px;
+    border-radius: 15px;
+}
+
+/* MESSAGE PAGE */
+.message-box {
+    max-width: 800px;
+    margin: auto;
+    background: rgba(0,0,0,0.2);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 15px;
+    background: white;
+    color: #4da6ff;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- CONFETTI SCRIPT -->
+<script>
+for (let i = 0; i < 60; i++) {
+    let confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+    confetti.style.opacity = Math.random();
+    document.body.appendChild(confetti);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <h1>🎂🎉</h1>
+
+    <div class="title-btn" onclick="goToPage2()">
+        Happy Birthday lab lab ko! ^^ 💙
+    </div>
+
+    <div class="gif-row">
+        <!-- CAT -->
+        <img src="https://media1.tenor.com/m/7AmFoh_MLLcAAAAC/happy-birthday.gif" alt="cat birthday">
+
+        <!-- MIKU -->
+        <img src="https://media1.tenor.com/m/pkZvTdaLxOgAAAAC/miku-hatsune-miku.gif" alt="miku birthday">
+    </div>
+
+    <p>(click the greeting 👆)</p>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div class="message-box">
+        <p><strong>19 ka na…</strong> and I’m really glad na umabot tayo sa birthday mo. Magpapatuloy pa ’to, syempre. I just want to say thank you for existing.</p>
+
+        <p>I hope you’ll enjoy your birthday, lab, lalo na at may event ka tomorrow—bonga ’yon. Kahit mapalayo man tayo minsan, mababawi rin naman natin sa ibang oras.</p>
+
+        <p>about this new chapter of your life, you don't have to be scared or nervous sa mga adult responsibilities na haharapin mo. it takes time pa rin, and i know you'll manage it well. wala rin namang masama kung manghingi ng tulong or advice, kahit anong edad mo pa. there might be challenging stuff na kailangan mong harapin, pero nandito lang kami. i'm always here for you.</p>
+
+        <p>you're that kind of person who understands and accepts people despite their flaws. yung tipong dinadaan na lang sa biro ang sariling problems or nagpapanggap na parang okay lang. thank you, lab, for trusting me—na sa akin mo dinadaan ang problems mo kapag kailangan mo ng mapaglalabasan, and for being willing to listen to my advice or sa problema ko. you've been there as well for me.</p>
+
+        <p>you're too good to be true for me.<strong>a perfect person</strong>—kahit may flaws ka, you're still you. that's what makes it perfect and special. thank you for choosing me. lagi mong tandaan na you're special to me.</p>
+
+        <p>i'm sorry for everything i'vve done that hurt you. kahit may times na nasasaktan kita, naasasaktan din kaya ako kapag nakikita kitang nasasaktan.</p>
+
+        <p>another chapter na naman ng life mo. hindi ko hinihiling na magbago ka, but i'll accept whatever kung ano man ang maging pagbabago mo. i just hope na hindi mawawala yung kilala kong ikaw—yung mabait at maunawain na kiram, at yung taong kayang magpasaya ng iba, lalo na ako.</p>
+
+        <p><strong>Happy birthday ulit, lab. I love you so much... more than words and actions i could express... 💙</strong></p>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <button class="back-btn" onclick="goToPage1()">⬅ Back</button>
+</div>
+
+<!-- SCRIPT -->
+<script>
+function goToPage2() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+
+function goToPage1() {
+    document.getElementById("page2").classList.remove("active");
+    document.getElementById("page1").classList.add("active");
+}
+</script>
+
+</body>
+</html>
